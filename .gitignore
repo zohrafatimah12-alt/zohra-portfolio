@@ -1,0 +1,22 @@
+# dependencies and build output
+node_modules/
+dist/
+
+# logs and local tooling
+*.log
+.dev.log
+.DS_Store
+.vscode/
+.idea/
+
+# secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.secrets/
+
+# private material (not published)
+design-references/
+docs/

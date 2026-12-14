@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Data Analytics Showcase · Zohra Fatimah</title>
+    <meta name="description" content="Data analytics work from my GitHub repositories: business questions, KPI definitions, SQL, data checks and what is still to do." />
+    <meta name="theme-color" content="#1C0E1F" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='%23E0729B'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Manrope:wght@200..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  </head>
+  <body class="case-page">
+    <a class="skip-link" href="#analytics">Skip to content</a>
+    <div class="ambient" aria-hidden="true"><span class="orb orb--plum"></span><span class="orb orb--rose"></span><span class="orb orb--lavender"></span></div>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Zohra Fatimah, home">ZF<span>.</span></a>
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Data analytics showcase</span>
+      </nav>
+    </header>
+    <main class="case">
+      <header class="case-hero">
+        <p class="kicker mono">Data analytics showcase</p>
+        <h1 class="case-title">Data analytics showcase</h1>
+        <p class="case-summary">Work drawn from my GitHub repositories. Where a step has not been done, it is labelled Coming next.</p>
+        <div class="case-links"><a class="btn btn--ghost" href="index.html#projects">← Back to the projects</a></div>
+      </header>
+      <!-- ============ 6. DATA ANALYTICS SHOWCASE ============ -->
+      <section class="section" id="analytics" aria-labelledby="analytics-title">
+        <header class="section__head">
+          <p class="kicker mono">06 · Data analytics showcase</p>
+          <h2 class="h2" id="analytics-title">The analysis behind the dashboard.</h2>
+          <p class="muted">Everything here comes from GitHub repositories. Where a step has not been done, it is labelled <span class="mono">Coming next</span>, not filled in.</p>
+        </header>
+
+        <div class="showcase-grid">
+          <article class="glass case__block tilt">
+            <h4 class="mono small">Business questions</h4>
+            <ul class="plain">
+              <li>How much revenue did each food-delivery app earn in FY2025?</li>
+              <li>Which app holds the largest share of the market?</li>
+              <li>How often are orders cancelled, and how many customers come back?</li>
+              <li>Where do complaints concentrate, and do the report’s figures agree?</li>
+            </ul>
+          </article>
+
+          <article class="glass case__block tilt">
+            <h4 class="mono small">KPI definitions</h4>
+            <dl class="kpi">
+              <dt>Orders</dt><dd><code>COUNT(DISTINCT order_id)</code></dd>
+              <dt>Revenue</dt><dd><code>SUM(order_total)</code></dd>
+              <dt>Avg order value</dt><dd>Revenue ÷ orders</dd>
+              <dt>Avg rating</dt><dd><code>AVG(rating)</code>, order-weighted</dd>
+              <dt>Cancellation rate</dt><dd><code>COUNTIF(status = 'cancelled') / COUNT(*)</code></dd>
+              <dt>Repeat rate</dt><dd>Customers with more than one order ÷ all customers</dd>
+            </dl>
+            <p class="small muted">Defined in <code>src/services/bigquery/queries.ts</code> in the FoodLens 2.0 repository.</p>
+          </article>
+
+          <article class="glass case__block showcase-wide tilt">
+            <h4 class="mono small">SQL example · written, not yet run</h4>
+            <pre class="code"><code>SELECT app,
+       COUNT(DISTINCT order_id)                         AS orders,
+       SUM(order_total)                                 AS revenue,
+       AVG(rating)                                      AS rating,
+       100 * COUNTIF(status = 'cancelled') / COUNT(*)   AS cancellationRate,
+       100 * COUNTIF(customer_orders &gt; 1) / COUNT(DISTINCT customer_id) AS repeatRate
+FROM `PROJECT.foodlens.orders_all_apps`
+GROUP BY app</code></pre>
+            <p class="small muted">The query targets a placeholder table. The BigQuery connection is a listed next step in the repository, so this query has not run against real data.</p>
+          </article>
+
+          <article class="glass case__block showcase-wide tilt">
+            <h4 class="mono small">Data checking · issues identified during project review</h4>
+            <p class="provenance">Code-review analysis, not confirmed as my own work. The figures were copied from an existing Looker Studio report, and the original source of that report’s data is unknown. The four issues below come from checking the copied figures against each other:</p>
+            <div class="audit-table" role="table" aria-label="Report audit findings">
+              <div class="audit-row audit-row--head" role="row"><span role="columnheader">Printed</span><span role="columnheader">Check</span><span role="columnheader">Fix</span></div>
+              <div class="audit-row" role="row"><span role="cell" class="mono">Avg rating 13.85</span><span role="cell">Exceeds the 1–5 scale. It equals the four app averages summed: 3.46 + 3.43 + 3.48 + 3.48 = 13.85.</span><span role="cell">Average over orders.</span></div>
+              <div class="audit-row" role="row"><span role="cell" class="mono">Avg order value ₹3,204</span><span role="cell">Revenue ₹32,40,869.62 ÷ 5,000 orders = ₹648. The dashboard shows ₹648.</span><span role="cell">Revenue ÷ orders.</span></div>
+              <div class="audit-row" role="row"><span role="cell" class="mono">Magicpin orders = 6</span><span role="cell">Likely a wrong aggregation; the market total is 5,000.</span><span role="cell">Count distinct order IDs on the Magicpin table.</span></div>
+              <div class="audit-row" role="row"><span role="cell" class="mono">Complaint counts</span><span role="cell">Swiggy and Zomato count about 700–800 negative complaints; EatSure and Magicpin count about 150 from a different table.</span><span role="cell">Compare shares, not raw counts, until one taxonomy is used.</span></div>
+            </div>
+            <p class="small muted">Authorship of this audit is unconfirmed. Whether it counts as your project work is your decision.</p>
+          </article>
+
+          <article class="glass case__block tilt">
+            <h4 class="mono small">Insight · market share</h4>
+            <p>Each app holds between 24.5% and 25.5% of FY2025 revenue in the copied report figures. No single app stands out on this measure.</p>
+            <p class="small muted">Shares are calculated from the copied report figures (labelled <span class="mono">DERIVED</span> in the dashboard), not from raw orders. The original data source is unknown.</p>
+          </article>
+
+          <article class="glass case__block tilt">
+            <h4 class="mono small">Reasoning · how each figure is labelled</h4>
+            <ul class="plain">
+              <li><strong>REPORT:</strong> copied from the existing Looker Studio report.</li>
+              <li><strong>DERIVED:</strong> calculated from report figures.</li>
+              <li><strong>DEMO:</strong> placeholder data, marked as not a finding.</li>
+            </ul>
+            <p class="small muted">Keeping these labels visible stops placeholder numbers from being read as results.</p>
+          </article>
+
+          <figure class="glass showcase-wide dash">
+            <img src="/projects/foodlens.png" alt="FoodLens 2.0 Executive Intelligence dashboard showing FY2025 revenue and app shares" loading="lazy" width="1280" height="1000" />
+            <figcaption class="small muted">FoodLens 2.0 · Executive page on the live demo. Figures were copied from an existing Looker Studio report; the original source of that data is unknown.</figcaption>
+          </figure>
+
+          <article class="glass case__block showcase-wide tilt">
+            <h4 class="mono small">Other analysis in repositories</h4>
+            <p class="small muted provenance-note">Repositories are listed as found on GitHub. Authorship of each file still needs your confirmation.</p>
+            <ul class="plain">
+              <li><strong>BizLens AI:</strong> Pandas datasets over an SQLite database, Plotly charts and CSV export.</li>
+              <li><strong>Nebula:</strong> read-only SQL extracts turned into Pandas metrics from recorded play, with no placeholders when data is missing.</li>
+              <li><strong>Attendance Planner:</strong> a Supabase schema with row-level access rules (private repo).</li>
+            </ul>
+          </article>
+
+          <article class="glass case__block coming-next showcase-wide" aria-label="Coming next">
+            <h4 class="mono small">Coming next</h4>
+            <ul class="plain">
+              <li>BigQuery exercises run and saved with their results.</li>
+              <li>Exploratory analysis on a dataset I collect or clean myself.</li>
+              <li>Monthly trends, RFM segments and cohorts, from real rows.</li>
+              <li>Forecast backtests, once the BigQuery ML model is connected.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+
+    </main>
+    <script type="module" src="/src/analytics.js"></script>
+  </body>
+</html>
