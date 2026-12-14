@@ -1837,3 +1837,14 @@ main { position: relative; }
 .contact-final__link { font-size: clamp(1.1rem, 2vw, 1.5rem); }
 .contact-final__note { font-size: 0.98rem; }
 @media (max-width: 600px) { .contact-final__title { font-size: clamp(2.2rem, 11vw, 3.4rem); } }
+
+/* Observe chapter: an eye and lens composition (replaces the portrait card) */
+.chapter--tall .ch-art--observe { width: min(100%, 320px); }
+.ob-frame { fill: rgba(201, 145, 159, 0.1); stroke: var(--dusty-pink); stroke-width: 1.6; }
+.ob-eye { fill: none; stroke: var(--cream); stroke-width: 2.4; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.ob-iris { fill: var(--rose); opacity: 0; transform-box: fill-box; transform-origin: center; }
+.ob-pupil { fill: var(--plum-choc); opacity: 0; }
+.ob-dot { fill: var(--lavender); opacity: 0; }
+.ob-scan { stroke: var(--dusty-pink); stroke-width: 1.4; stroke-dasharray: 3 5; transform-box: fill-box; animation: obScan 4.6s ease-in-out infinite alternate; }
+@keyframes obScan { from { transform: translateY(-80px); opacity: 0.35; } to { transform: translateY(80px); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ob-scan { animation: none; } }

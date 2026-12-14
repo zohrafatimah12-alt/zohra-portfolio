@@ -471,6 +471,12 @@ function chaptersFx() {
       }
       const words = p._words ? [...p._words] : [];
       if (words.length) tl.fromTo(words, { opacity: 0.15 }, { opacity: 1, duration: 0.5, ease: "none", stagger: { each: 0.5 / words.length } }, t + 0.25);
+      if (p.querySelector(".ob-eye")) {
+        tl.fromTo(p.querySelector(".ob-eye"), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.0, ease: "power2.inOut" }, t + 0.1);
+        tl.fromTo(p.querySelector(".ob-iris"), { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.4)" }, t + 0.6);
+        tl.fromTo(p.querySelector(".ob-pupil"), { opacity: 0 }, { opacity: 1, duration: 0.3 }, t + 0.9);
+        tl.fromTo(p.querySelectorAll(".ob-dot"), { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.4, stagger: 0.08, ease: "back.out(2)" }, t + 0.9);
+      }
       const q = p.querySelectorAll(".q-ring, .q-mark");
       if (q.length) tl.fromTo(q, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.9, ease: "power2.inOut", stagger: 0.1 }, t + 0.1);
       if (p.querySelector(".q-dot")) tl.to(p.querySelector(".q-dot"), { opacity: 1, duration: 0.3 }, t + 0.8);
